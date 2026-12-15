@@ -59,6 +59,25 @@ describe('pickByGrade', (): void => {
     expect(pickByGrade([], () => 1, sequence(0.5))).to.equal(null);
   });
 
+  it('passes each item and its index to gradeOf', (): void => {
+    const seen: [string, number][] = [];
+
+    pickByGrade(
+      ['a', 'b'],
+      (item: string, index: number): number => {
+        seen.push([item, index]);
+
+        return 1;
+      },
+      sequence(0.5)
+    );
+
+    expect(seen).to.deep.equal([
+      ['a', 0],
+      ['b', 1],
+    ]);
+  });
+
   it('draws once per item, whatever its grade', (): void => {
     let draws = 0;
 
