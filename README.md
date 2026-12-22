@@ -23,3 +23,9 @@ only its own rules, and no change to the AI.
 
 Traits are looked up by the leader's class in the `TraitRegistry` when a rule is asked (`leaderTraits`), not taken from
 the leader, which keeps the ones registered when it was created.
+
+## Where a leader stands
+
+For how aggressive, expansionist or militaristic a leader is, ask `playerPlace(traitRegistry, player, AggressionScale)`,
+from -1 to 1 (core-civilization's `leaderPlace`), rather than checking for a trait. `roundedPlayerPlace` gives the same to
+the nearest whole step, for rules whose attitudes are -1, 0 or 1.
