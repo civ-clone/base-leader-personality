@@ -1,5 +1,6 @@
-// How the effects of a leader's traits add up: one rule may match for each of its traits, or none at all, so each
-//  kind of rule says how its matches combine and what it comes to when nothing matches.
+// How the rules for a leader add up: several of one kind may apply (one for each scale the behaviour follows, or one for
+//  each trait), or none at all, so each kind of rule says how its matches combine and what it comes to when nothing
+//  matches.
 import Rule from '@civ-clone/core-rule/Rule';
 import RuleRegistry from '@civ-clone/core-rule/RuleRegistry';
 import { IConstructor } from '@civ-clone/core-registry/Registry';
