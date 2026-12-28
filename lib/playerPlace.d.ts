@@ -1,22 +1,37 @@
-import Player from '@civ-clone/core-player/Player';
+import { PersonalityRegistry } from '../Personality';
 import LeaderScale from '@civ-clone/core-civilization/LeaderScale';
+import Player from '@civ-clone/core-player/Player';
 import { TraitPlaceRegistry } from '@civ-clone/core-civilization/TraitPlaceRegistry';
 import TraitRegistry from '@civ-clone/core-civilization/TraitRegistry';
 /**
- * Where `player`'s leader stands on `ScaleType`, from -1 to 1 (core-civilization's `leaderPlace`): 0 for a player with
- *  no leader yet, as for a leader with no trait on that scale.
+ * `player`'s own place on `ScaleType` (`Personality`), or `null` where their leader's traits say. The shared game's
+ *  personalities, unless another game's are given.
+ */
+export declare const ownPlace: (
+  player: Player,
+  ScaleType: typeof LeaderScale,
+  personalityRegistry?: PersonalityRegistry
+) => number | null;
+/**
+ * Where `player` stands on `ScaleType`, from -1 to 1: their own place if they have one (`Personality`), and otherwise
+ *  their leader's (core-civilization's `leaderPlace`), which is 0 for a player with no leader yet, as for a leader
+ *  with no trait on that scale.
  */
 export declare const playerPlace: (
   traitRegistry: TraitRegistry,
   player: Player,
   ScaleType: typeof LeaderScale,
-  traitPlaceRegistry?: TraitPlaceRegistry
+  traitPlaceRegistry?: TraitPlaceRegistry,
+  personalityRegistry?: PersonalityRegistry
 ) => number;
+/** A place to the nearest whole step, -1, 0 or 1. Half way rounds away from 0 on both sides. */
+export declare const roundedPlace: (place: number) => number;
 /** The same to the nearest whole step, -1, 0 or 1, for rules whose attitudes come in no finer, as Civilization II's do. */
 export declare const roundedPlayerPlace: (
   traitRegistry: TraitRegistry,
   player: Player,
   ScaleType: typeof LeaderScale,
-  traitPlaceRegistry?: TraitPlaceRegistry | undefined
+  traitPlaceRegistry?: TraitPlaceRegistry | undefined,
+  personalityRegistry?: PersonalityRegistry | undefined
 ) => number;
 export default playerPlace;

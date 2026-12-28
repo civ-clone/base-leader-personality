@@ -1,4 +1,5 @@
 import LeaderScale from '@civ-clone/core-civilization/LeaderScale';
+import { PersonalityRegistry } from '../Personality';
 import Player from '@civ-clone/core-player/Player';
 import { TraitPlaceRegistry } from '@civ-clone/core-civilization/TraitPlaceRegistry';
 import TraitRegistry from '@civ-clone/core-civilization/TraitRegistry';
@@ -20,6 +21,7 @@ export declare const between: (
  */
 export declare const placeReader: (
   traitRegistry: TraitRegistry,
-  traitPlaceRegistry?: TraitPlaceRegistry
+  traitPlaceRegistry?: TraitPlaceRegistry,
+  personalityRegistry?: PersonalityRegistry
 ) => (player: Player, ScaleType: typeof LeaderScale) => number;
 export default between;

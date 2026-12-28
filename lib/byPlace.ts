@@ -1,6 +1,7 @@
 // A behaviour as a curve over where a leader stands on a scale, in place of a value for each trait: a leader half way
 //  between two traits then plays half way between them (civ-clone/web-renderer#2361).
 import LeaderScale from '@civ-clone/core-civilization/LeaderScale';
+import { PersonalityRegistry } from '../Personality';
 import Player from '@civ-clone/core-player/Player';
 import { TraitPlaceRegistry } from '@civ-clone/core-civilization/TraitPlaceRegistry';
 import TraitRegistry from '@civ-clone/core-civilization/TraitRegistry';
@@ -40,8 +41,18 @@ export const between = (
  *  for the registries a set of rules reads from.
  */
 export const placeReader =
-  (traitRegistry: TraitRegistry, traitPlaceRegistry?: TraitPlaceRegistry) =>
+  (
+    traitRegistry: TraitRegistry,
+    traitPlaceRegistry?: TraitPlaceRegistry,
+    personalityRegistry?: PersonalityRegistry
+  ) =>
   (player: Player, ScaleType: typeof LeaderScale): number =>
-    playerPlace(traitRegistry, player, ScaleType, traitPlaceRegistry);
+    playerPlace(
+      traitRegistry,
+      player,
+      ScaleType,
+      traitPlaceRegistry,
+      personalityRegistry
+    );
 
 export default between;
