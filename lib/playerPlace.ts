@@ -35,15 +35,21 @@ const placedByTrait = (
   player: Player,
   ScaleType: typeof LeaderScale,
   traitPlaceRegistry: TraitPlaceRegistry = traitPlaceRegistryInstance
-): boolean =>
-  leaderTraits(traitRegistry, player).some((trait: Trait): boolean =>
-    traitPlaceRegistry
-      .entries()
-      .some(
-        (place: TraitPlace): boolean =>
-          place.scale() === ScaleType && trait instanceof place.traitType()
-      )
+): boolean => {
+  // Looked at first: for most scales that follow another no trait has a place, and the leader's traits needn't be read.
+  const places = traitPlaceRegistry.filter(
+    (place: TraitPlace): boolean => place.scale() === ScaleType
   );
+
+  return (
+    places.length > 0 &&
+    leaderTraits(traitRegistry, player).some((trait: Trait): boolean =>
+      places.some(
+        (place: TraitPlace): boolean => trait instanceof place.traitType()
+      )
+    )
+  );
+};
 
 // `following` is the scales already being worked out, so that two that follow each other end at the leader's place.
 const placeOf = (

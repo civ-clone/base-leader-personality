@@ -88,7 +88,7 @@ describe('the split scales', (): void => {
     const khan = seated(Khan);
 
     expect(splitScales.map((ScaleType) => at(khan, ScaleType))).to.deep.equal([
-      -1, -1, 1, -1, 1, 1, 1, -1,
+      -1, -1, 1, 1, 1, 1, 1, -1,
     ]);
     expect([
       LearningScale,

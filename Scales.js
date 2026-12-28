@@ -6,7 +6,10 @@ const ScaleDefault_1 = require("./ScaleDefault");
 // The scales a leader's behaviours each go by (civ-clone/web-renderer#2361), split out of the original three. Each
 //  follows one of those until it is set apart, so a leader nobody has moved plays exactly as before. `0 -` turns a
 //  scale round with the middle at 0, not -0.
-/** From caring little for science (-1) to scholarly (1): its science rate, and which advances it favours. */
+/**
+ * From caring little for science (-1) to scholarly (1): its science rate, and how it grades each advance. Which advances
+ *  it wants at all is a list, which a rule set may keep on the traits it came from.
+ */
 class LearningScale extends LeaderScale_1.LeaderScale {
 }
 exports.LearningScale = LearningScale;
@@ -18,11 +21,15 @@ exports.BuildingScale = BuildingScale;
 class ArmyScale extends LeaderScale_1.LeaderScale {
 }
 exports.ArmyScale = ArmyScale;
-/** From untroubled by units in the field (-1) to weary of them (1), under a government whose people mind. */
+/**
+ * From untroubled by units in the field (-1) to weary of them (1), under a government whose people mind. The
+ *  original's Militaristic leaders are the weary ones, so it follows militarism as it is; a rule that asks how much a
+ *  leader tolerates reads it turned round.
+ */
 class WarWearinessScale extends LeaderScale_1.LeaderScale {
 }
 exports.WarWearinessScale = WarWearinessScale;
-/** From keeping few Settlers to found cities (-1) to keeping many (1). */
+/** From keeping few Settlers to found cities (-1) to keeping many (1). A rule set may weigh Settlers by more than this. */
 class SettlingScale extends LeaderScale_1.LeaderScale {
 }
 exports.SettlingScale = SettlingScale;
@@ -49,7 +56,7 @@ exports.splitScales = [
     BoldnessScale,
     StewardshipScale,
 ];
-ScaleDefault_1.instance.register(new ScaleDefault_1.ScaleDefault(LearningScale, (at) => 0 - at(LeaderScale_1.MilitarismScale)), new ScaleDefault_1.ScaleDefault(BuildingScale, (at) => 0 - at(LeaderScale_1.MilitarismScale)), new ScaleDefault_1.ScaleDefault(ArmyScale, (at) => at(LeaderScale_1.MilitarismScale)), new ScaleDefault_1.ScaleDefault(WarWearinessScale, (at) => 0 - at(LeaderScale_1.MilitarismScale)), new ScaleDefault_1.ScaleDefault(SettlingScale, (at) => at(LeaderScale_1.DevelopmentScale)), new ScaleDefault_1.ScaleDefault(SeafaringScale, (at) => at(LeaderScale_1.DevelopmentScale)), new ScaleDefault_1.ScaleDefault(BoldnessScale, (at) => at(LeaderScale_1.AggressionScale)), 
+ScaleDefault_1.instance.register(new ScaleDefault_1.ScaleDefault(LearningScale, (at) => 0 - at(LeaderScale_1.MilitarismScale)), new ScaleDefault_1.ScaleDefault(BuildingScale, (at) => 0 - at(LeaderScale_1.MilitarismScale)), new ScaleDefault_1.ScaleDefault(ArmyScale, (at) => at(LeaderScale_1.MilitarismScale)), new ScaleDefault_1.ScaleDefault(WarWearinessScale, (at) => at(LeaderScale_1.MilitarismScale)), new ScaleDefault_1.ScaleDefault(SettlingScale, (at) => at(LeaderScale_1.DevelopmentScale)), new ScaleDefault_1.ScaleDefault(SeafaringScale, (at) => at(LeaderScale_1.DevelopmentScale)), new ScaleDefault_1.ScaleDefault(BoldnessScale, (at) => at(LeaderScale_1.AggressionScale)), 
 // Two scales' worth, so only roughly where a leader stands: the rules that read it go by militarism and aggression
 //  themselves until a player is given a place of their own here.
 new ScaleDefault_1.ScaleDefault(StewardshipScale, (at) => (0 - at(LeaderScale_1.MilitarismScale) - at(LeaderScale_1.AggressionScale)) / 2));

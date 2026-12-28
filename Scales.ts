@@ -10,7 +10,10 @@ import { ScaleDefault, instance as scaleDefaults } from './ScaleDefault';
 //  follows one of those until it is set apart, so a leader nobody has moved plays exactly as before. `0 -` turns a
 //  scale round with the middle at 0, not -0.
 
-/** From caring little for science (-1) to scholarly (1): its science rate, and which advances it favours. */
+/**
+ * From caring little for science (-1) to scholarly (1): its science rate, and how it grades each advance. Which advances
+ *  it wants at all is a list, which a rule set may keep on the traits it came from.
+ */
 export abstract class LearningScale extends LeaderScale {}
 
 /** From favouring units (-1) to favouring city improvements (1) in what its cities build. */
@@ -19,10 +22,14 @@ export abstract class BuildingScale extends LeaderScale {}
 /** From a small standing army (-1) to a large one (1). */
 export abstract class ArmyScale extends LeaderScale {}
 
-/** From untroubled by units in the field (-1) to weary of them (1), under a government whose people mind. */
+/**
+ * From untroubled by units in the field (-1) to weary of them (1), under a government whose people mind. The
+ *  original's Militaristic leaders are the weary ones, so it follows militarism as it is; a rule that asks how much a
+ *  leader tolerates reads it turned round.
+ */
 export abstract class WarWearinessScale extends LeaderScale {}
 
-/** From keeping few Settlers to found cities (-1) to keeping many (1). */
+/** From keeping few Settlers to found cities (-1) to keeping many (1). A rule set may weigh Settlers by more than this. */
 export abstract class SettlingScale extends LeaderScale {}
 
 /** From settling only its own landmass (-1 and 0) to sending founders overseas early (1). */
@@ -50,7 +57,7 @@ scaleDefaults.register(
   new ScaleDefault(LearningScale, (at) => 0 - at(MilitarismScale)),
   new ScaleDefault(BuildingScale, (at) => 0 - at(MilitarismScale)),
   new ScaleDefault(ArmyScale, (at) => at(MilitarismScale)),
-  new ScaleDefault(WarWearinessScale, (at) => 0 - at(MilitarismScale)),
+  new ScaleDefault(WarWearinessScale, (at) => at(MilitarismScale)),
   new ScaleDefault(SettlingScale, (at) => at(DevelopmentScale)),
   new ScaleDefault(SeafaringScale, (at) => at(DevelopmentScale)),
   new ScaleDefault(BoldnessScale, (at) => at(AggressionScale)),

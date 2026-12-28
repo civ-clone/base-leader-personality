@@ -1,3 +1,5 @@
+// For the scales this package brings to be among them wherever this is asked.
+import '../Scales';
 import {
   ScaleDefaultRegistry,
   instance as scaleDefaultRegistryInstance,
@@ -10,8 +12,8 @@ import LeaderScale from '@civ-clone/core-civilization/LeaderScale';
 import TraitPlace from '@civ-clone/core-civilization/TraitPlace';
 
 /**
- * Every scale somebody can stand on here, each once: those a trait has a place on, then those that follow others
- *  (`ScaleDefault`). What a setup offers, and checks a named scale against.
+ * Every scale somebody can stand on here, each once: those a trait registered so far has a place on, then those that
+ *  follow others (`ScaleDefault`), this package's eight among them. What a setup offers, and checks a named scale against.
  */
 export const knownScales = (
   traitPlaceRegistry: TraitPlaceRegistry = traitPlaceRegistryInstance,
