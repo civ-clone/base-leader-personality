@@ -1,11 +1,20 @@
 import { PersonalityRegistry, personalities } from '../Personality';
 import LeaderScale from '@civ-clone/core-civilization/LeaderScale';
 import Player from '@civ-clone/core-player/Player';
-import { TraitPlaceRegistry } from '@civ-clone/core-civilization/TraitPlaceRegistry';
+import {
+  ScaleDefaultRegistry,
+  instance as scaleDefaultRegistryInstance,
+} from '../ScaleDefault';
+import {
+  TraitPlaceRegistry,
+  instance as traitPlaceRegistryInstance,
+} from '@civ-clone/core-civilization/TraitPlaceRegistry';
+import Trait from '@civ-clone/core-civilization/Trait';
+import TraitPlace from '@civ-clone/core-civilization/TraitPlace';
 import TraitRegistry from '@civ-clone/core-civilization/TraitRegistry';
 import defaultGame from '@civ-clone/core-game/defaultGame';
 import leaderPlace from '@civ-clone/core-civilization/leaderPlace';
-import { leaderOf } from './leaderTraits';
+import { leaderOf, leaderTraits } from './leaderTraits';
 
 /**
  * `player`'s own place on `ScaleType` (`Personality`), or `null` where their leader's traits say. The shared game's
@@ -20,20 +29,92 @@ export const ownPlace = (
 ): number | null =>
   personalityRegistry.getByPlayer(player)?.place(ScaleType) ?? null;
 
+// Whether one of the traits of `player`'s leader has a place on `ScaleType`, so that the leader stands there by it.
+const placedByTrait = (
+  traitRegistry: TraitRegistry,
+  player: Player,
+  ScaleType: typeof LeaderScale,
+  traitPlaceRegistry: TraitPlaceRegistry = traitPlaceRegistryInstance
+): boolean =>
+  leaderTraits(traitRegistry, player).some((trait: Trait): boolean =>
+    traitPlaceRegistry
+      .entries()
+      .some(
+        (place: TraitPlace): boolean =>
+          place.scale() === ScaleType && trait instanceof place.traitType()
+      )
+  );
+
+// `following` is the scales already being worked out, so that two that follow each other end at the leader's place.
+const placeOf = (
+  traitRegistry: TraitRegistry,
+  player: Player,
+  ScaleType: typeof LeaderScale,
+  traitPlaceRegistry: TraitPlaceRegistry | undefined,
+  personalityRegistry: PersonalityRegistry | undefined,
+  scaleDefaultRegistry: ScaleDefaultRegistry,
+  following: (typeof LeaderScale)[]
+): number => {
+  const own = ownPlace(player, ScaleType, personalityRegistry);
+
+  if (own !== null) {
+    return own;
+  }
+
+  const scaleDefault = following.includes(ScaleType)
+    ? null
+    : scaleDefaultRegistry.defaultOf(ScaleType);
+
+  if (
+    scaleDefault === null ||
+    placedByTrait(traitRegistry, player, ScaleType, traitPlaceRegistry)
+  ) {
+    return leaderPlace(
+      leaderOf(player),
+      ScaleType,
+      traitRegistry,
+      traitPlaceRegistry
+    );
+  }
+
+  return scaleDefault.from((OtherScale: typeof LeaderScale): number =>
+    placeOf(
+      traitRegistry,
+      player,
+      OtherScale,
+      traitPlaceRegistry,
+      personalityRegistry,
+      scaleDefaultRegistry,
+      [...following, ScaleType]
+    )
+  );
+};
+
 /**
- * Where `player` stands on `ScaleType`, from -1 to 1: their own place if they have one (`Personality`), and otherwise
- *  their leader's (core-civilization's `leaderPlace`), which is 0 for a player with no leader yet, as for a leader
- *  with no trait on that scale.
+ * Where `player` stands on `ScaleType`, from -1 to 1:
+ *  - their own place if they have one (`Personality`);
+ *  - otherwise, on a scale that follows others (`ScaleDefault`) and that none of their leader's traits has a place on,
+ *    what follows from where the player stands on those, own places included;
+ *  - otherwise their leader's (core-civilization's `leaderPlace`), which is 0 for a player with no leader yet, as for
+ *    a leader with no trait on that scale.
  */
 export const playerPlace = (
   traitRegistry: TraitRegistry,
   player: Player,
   ScaleType: typeof LeaderScale,
   traitPlaceRegistry?: TraitPlaceRegistry,
-  personalityRegistry?: PersonalityRegistry
+  personalityRegistry?: PersonalityRegistry,
+  scaleDefaultRegistry: ScaleDefaultRegistry = scaleDefaultRegistryInstance
 ): number =>
-  ownPlace(player, ScaleType, personalityRegistry) ??
-  leaderPlace(leaderOf(player), ScaleType, traitRegistry, traitPlaceRegistry);
+  placeOf(
+    traitRegistry,
+    player,
+    ScaleType,
+    traitPlaceRegistry,
+    personalityRegistry,
+    scaleDefaultRegistry,
+    []
+  );
 
 /** A place to the nearest whole step, -1, 0 or 1. Half way rounds away from 0 on both sides. */
 export const roundedPlace = (place: number): number =>
