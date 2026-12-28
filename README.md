@@ -48,3 +48,20 @@ game.extension(personalities).forPlayer(player).setPlace(DevelopmentScale, 0.4);
 - For a rule that can't follow a place smoothly, such as a list of advances, use `standsWith(traitRegistry, TraitType)`
   where `leaderHas` was: it is the same for a player who follows their leader, and for a player with a place of their
   own on the trait's scale it holds when that place, to the nearest whole step, is the trait's.
+
+## Scales split out of the three
+
+`Scales` brings eight scales, one for each behaviour the rule types here govern: `LearningScale`, `BuildingScale`,
+`ArmyScale`, `WarWearinessScale`, `SettlingScale`, `SeafaringScale`, `BoldnessScale` and `StewardshipScale`.
+
+Each follows one of core-civilization's three by default (`ScaleDefault`), so a leader nobody has moved stands where it
+always did. `playerPlace` works that out from where the player stands, own places included: a player given only a
+`MilitarismScale` of their own still moves everything that follows it, and one given a `LearningScale` moves that alone.
+A leader's trait with a place on a split scale (`TraitPlace`) counts before the default, so that scale then follows
+nothing for that leader.
+
+`StewardshipScale` follows two scales at once, so its default is only roughly where a leader stands: a rule set whose
+pollution rules read militarism and aggression keeps reading them until a player has a place of their own on it, and
+giving a player the place `playerPlace` reports is then a change.
+
+`knownScales()` lists every scale there is to stand on, for a setup to offer.
