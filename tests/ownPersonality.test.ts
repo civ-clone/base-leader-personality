@@ -102,11 +102,19 @@ describe('Personality', (): void => {
   it('should refuse a place beyond either end, or that is no number', (): void => {
     const personality = new Personality(led(BoldLeader));
 
-    [-1.01, 1.01, NaN, Infinity].forEach((value) =>
+    [-1.01, 1.01, NaN, Infinity, '0.5' as unknown as number].forEach((value) =>
       expect(() => personality.setPlace(AggressionScale, value)).to.throw(
         RangeError
       )
     );
+
+    expect(personality.place(AggressionScale)).to.equal(null);
+  });
+
+  it('should read a place no save should hold as none', (): void => {
+    const personality = new Personality(led(BoldLeader));
+
+    Object.assign(personality, { _places: { AggressionScale: 5 } });
 
     expect(personality.place(AggressionScale)).to.equal(null);
   });

@@ -4,6 +4,9 @@ import LeaderScale from '@civ-clone/core-civilization/LeaderScale';
 import Player from '@civ-clone/core-player/Player';
 import { defineExtension } from '@civ-clone/core-game/Extension';
 
+const isPlace = (value: unknown): value is number =>
+  typeof value === 'number' && value >= -1 && value <= 1;
+
 /**
  * Where one player stands on the leader scales, when that isn't where their leader's traits put them: a leader built
  *  for one game, or an adviser playing somebody else's seat. A scale it doesn't name is still read from the leader.
@@ -30,7 +33,10 @@ export class Personality extends DataObject {
 
   /** The player's own place on `ScaleType`, or `null` where their leader's traits say. */
   place(ScaleType: typeof LeaderScale): number | null {
-    return this._places[typeNameOf(ScaleType)] ?? null;
+    const place = this._places[typeNameOf(ScaleType)];
+
+    // Checked on the way out as on the way in: a loaded save's places come straight from the file.
+    return isPlace(place) ? place : null;
   }
 
   /** Every place named, by the scale's class name. */
@@ -44,7 +50,7 @@ export class Personality extends DataObject {
 
   /** Puts the player at `value` on `ScaleType`: from -1 to 1, as a trait's place is. */
   setPlace(ScaleType: typeof LeaderScale, value: number): void {
-    if (!(value >= -1 && value <= 1)) {
+    if (!isPlace(value)) {
       throw new RangeError(
         `A place on ${typeNameOf(
           ScaleType
