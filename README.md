@@ -29,3 +29,22 @@ the leader, which keeps the ones registered when it was created.
 For how aggressive, expansionist or militaristic a leader is, ask `playerPlace(traitRegistry, player, AggressionScale)`,
 from -1 to 1 (core-civilization's `leaderPlace`), rather than checking for a trait. `roundedPlayerPlace` gives the same to
 the nearest whole step, for rules whose attitudes are -1, 0 or 1.
+
+## A personality of a player's own
+
+A player can stand somewhere other than where their leader's traits put them: a leader built for one game, or somebody
+else playing a seat. Their places are kept per game and saved with it:
+
+```ts
+import { personalities } from '@civ-clone/base-leader-personality/Personality';
+
+game.extension(personalities).forPlayer(player).setPlace(DevelopmentScale, 0.4);
+```
+
+- `playerPlace` and `roundedPlayerPlace` read a player's own place first, scale by scale, and their leader's where they
+  have none. They read the shared game's personalities unless given another game's as their last argument.
+- A set of rules calls `registerPersonalities(game)` as it registers, so that a save holding personalities loads.
+- A game whose players all follow their leaders holds no personalities, and its save is as it was.
+- For a rule that can't follow a place smoothly, such as a list of advances, use `standsWith(traitRegistry, TraitType)`
+  where `leaderHas` was: it is the same for a player who follows their leader, and for a player with a place of their
+  own on the trait's scale it holds when that place, to the nearest whole step, is the trait's.
