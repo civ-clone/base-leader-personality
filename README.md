@@ -16,6 +16,7 @@ only its own rules, and no change to the AI.
 | `BuildWeight`                  | `Player`, item           | `product` | 1             |
 | `Expansion`                    | `Player`                 | `product` | 1             |
 | `HomeGuard`                    | `Player`                 | `product` | 1             |
+| `LandCare`                     | `Player`                 | `product` | 1             |
 | `MarchCaution`                 | `Player`, other `Player` | `sum`     | 0             |
 | `MilitaryUnhappinessTolerance` | `Player`                 | `sum`     | 0             |
 | `OverseasSettlers`             | `Player`                 | `sum`     | 0             |
@@ -23,6 +24,7 @@ only its own rules, and no change to the AI.
 | `ScienceBias`                  | `Player`                 | `sum`     | 0             |
 | `SeaAmbition`                  | `Player`                 | `product` | 1             |
 | `WantedAdvances`               | `Player`                 | `union`   | `null`        |
+| `WarStrain`                    | `Player`                 | `sum`     | 0             |
 
 Traits are looked up by the leader's class in the `TraitRegistry` when a rule is asked (`leaderTraits`), not taken from
 the leader, which keeps the ones registered when it was created.
