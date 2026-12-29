@@ -15,6 +15,8 @@ only its own rules, and no change to the AI.
 | `AttackConfidence`             | `Player`, other `Player` | `product` | 1             |
 | `BuildWeight`                  | `Player`, item           | `product` | 1             |
 | `Expansion`                    | `Player`                 | `product` | 1             |
+| `HomeGuard`                    | `Player`                 | `product` | 1             |
+| `MarchCaution`                 | `Player`, other `Player` | `sum`     | 0             |
 | `MilitaryUnhappinessTolerance` | `Player`                 | `sum`     | 0             |
 | `OverseasSettlers`             | `Player`                 | `sum`     | 0             |
 | `PollutionConcern`             | `Player`                 | `product` | 1             |
