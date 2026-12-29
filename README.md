@@ -19,6 +19,7 @@ only its own rules, and no change to the AI.
 | `OverseasSettlers`             | `Player`                 | `sum`     | 0             |
 | `PollutionConcern`             | `Player`                 | `product` | 1             |
 | `ScienceBias`                  | `Player`                 | `sum`     | 0             |
+| `SeaAmbition`                  | `Player`                 | `product` | 1             |
 | `WantedAdvances`               | `Player`                 | `union`   | `null`        |
 
 Traits are looked up by the leader's class in the `TraitRegistry` when a rule is asked (`leaderTraits`), not taken from
