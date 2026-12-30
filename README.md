@@ -15,11 +15,17 @@ only its own rules, and no change to the AI.
 | `AttackConfidence`             | `Player`, other `Player` | `product` | 1             |
 | `BuildWeight`                  | `Player`, item           | `product` | 1             |
 | `Expansion`                    | `Player`                 | `product` | 1             |
+| `HomeGuard`                    | `Player`                 | `product` | 1             |
+| `LandCare`                     | `Player`                 | `product` | 1             |
+| `MarchCaution`                 | `Player`, other `Player` | `sum`     | 0             |
 | `MilitaryUnhappinessTolerance` | `Player`                 | `sum`     | 0             |
+| `OverseasReach`                | `Player`                 | `product` | 1             |
 | `OverseasSettlers`             | `Player`                 | `sum`     | 0             |
 | `PollutionConcern`             | `Player`                 | `product` | 1             |
 | `ScienceBias`                  | `Player`                 | `sum`     | 0             |
+| `SeaAmbition`                  | `Player`                 | `product` | 1             |
 | `WantedAdvances`               | `Player`                 | `union`   | `null`        |
+| `WarStrain`                    | `Player`                 | `sum`     | 0             |
 
 Traits are looked up by the leader's class in the `TraitRegistry` when a rule is asked (`leaderTraits`), not taken from
 the leader, which keeps the ones registered when it was created.
