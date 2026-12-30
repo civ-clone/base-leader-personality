@@ -12,8 +12,8 @@ import { ScaleDefault, instance as scaleDefaults } from './ScaleDefault';
 
 /**
  * From caring little for science (-1) to scholarly (1): its science rate, how it grades each advance, and how soon its
- *  cities build what makes science. Which advances
- *  it wants at all is a list, which a rule set may keep on the traits it came from.
+ *  cities build what makes science. Which advances it wants at all is a list, which a rule set may keep on the traits it
+ *  came from.
  */
 export abstract class LearningScale extends LeaderScale {}
 
@@ -38,8 +38,8 @@ export abstract class SettlingScale extends LeaderScale {}
 export abstract class SeafaringScale extends LeaderScale {}
 
 /**
- * From doubting its own strength (-1) to trusting it (1), when it weighs up an attack or a parley, whose cities it marches
- *  on, and how many soldiers it keeps at home.
+ * From doubting its own strength (-1) to trusting it (1), when it weighs up an attack or a parley, whose cities it
+ *  marches on, and how many soldiers it keeps at home.
  */
 export abstract class BoldnessScale extends LeaderScale {}
 

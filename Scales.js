@@ -8,8 +8,8 @@ const ScaleDefault_1 = require("./ScaleDefault");
 //  scale round with the middle at 0, not -0.
 /**
  * From caring little for science (-1) to scholarly (1): its science rate, how it grades each advance, and how soon its
- *  cities build what makes science. Which advances
- *  it wants at all is a list, which a rule set may keep on the traits it came from.
+ *  cities build what makes science. Which advances it wants at all is a list, which a rule set may keep on the traits it
+ *  came from.
  */
 class LearningScale extends LeaderScale_1.LeaderScale {
 }
@@ -40,8 +40,8 @@ class SeafaringScale extends LeaderScale_1.LeaderScale {
 }
 exports.SeafaringScale = SeafaringScale;
 /**
- * From doubting its own strength (-1) to trusting it (1), when it weighs up an attack or a parley, whose cities it marches
- *  on, and how many soldiers it keeps at home.
+ * From doubting its own strength (-1) to trusting it (1), when it weighs up an attack or a parley, whose cities it
+ *  marches on, and how many soldiers it keeps at home.
  */
 class BoldnessScale extends LeaderScale_1.LeaderScale {
 }
