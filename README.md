@@ -20,6 +20,7 @@ only its own rules, and no change to the AI.
 | `MarchCaution`                 | `Player`, other `Player` | `sum`     | 0             |
 | `MilitaryUnhappinessTolerance` | `Player`                 | `sum`     | 0             |
 | `OverseasReach`                | `Player`                 | `product` | 1             |
+| `OverseasRoom`                 | `Player`                 | `sum`     | 0             |
 | `OverseasSettlers`             | `Player`                 | `sum`     | 0             |
 | `PollutionConcern`             | `Player`                 | `product` | 1             |
 | `ScienceBias`                  | `Player`                 | `sum`     | 0             |
