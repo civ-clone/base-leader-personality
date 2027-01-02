@@ -3,6 +3,7 @@ import {
   BoldnessScale,
   BuildingScale,
   LearningScale,
+  SeafaringScale,
   SettlingScale,
   StewardshipScale,
   WarWearinessScale,
@@ -15,6 +16,14 @@ import { Personality, personalities } from '../Personality';
 import Advance from '@civ-clone/core-science/Advance';
 import AdvanceGrade from '../Rules/Player/AdvanceGrade';
 import ArmySize from '../Rules/Player/ArmySize';
+import AttackConfidence from '../Rules/Player/AttackConfidence';
+import LandCare from '../Rules/Player/LandCare';
+import MarchCaution from '../Rules/Player/MarchCaution';
+import MilitaryUnhappinessTolerance from '../Rules/Player/MilitaryUnhappinessTolerance';
+import OverseasReach from '../Rules/Player/OverseasReach';
+import OverseasSettlers from '../Rules/Player/OverseasSettlers';
+import ScienceBias from '../Rules/Player/ScienceBias';
+import SeaAmbition from '../Rules/Player/SeaAmbition';
 import BuildWeight from '../Rules/Player/BuildWeight';
 import Civilization from '@civ-clone/core-civilization/Civilization';
 import Expansion from '../Rules/Player/Expansion';
@@ -132,6 +141,26 @@ describe('personalityRules', (): void => {
       setUp([[ArmyScale, 1]]).product(ArmySize, new Player(new Game().rules))
     ).to.equal(2);
     expect(setUp([[WarWearinessScale, 1]]).sum(WarStrain)).to.equal(8);
+  });
+
+  it('should give what each rule has at the ends and the middle of its scale', (): void => {
+    const table: [any, object, [number, number, number]][] = [
+      [ScienceBias, LearningScale, [-1, 0, 1]],
+      [MilitaryUnhappinessTolerance, WarWearinessScale, [1, 0, -1]],
+      [LandCare, StewardshipScale, [0.5, 1, 2]],
+      [AttackConfidence, BoldnessScale, [0.9, 1, 1.25]],
+      [MarchCaution, BoldnessScale, [1, 0, 0]],
+      [OverseasSettlers, SeafaringScale, [0, 0, 0.5]],
+      [OverseasReach, SeafaringScale, [0.25, 1, 1]],
+      [SeaAmbition, SeafaringScale, [0.5, 1, 1.5]],
+    ];
+
+    table.forEach(([Type, scale, values]) =>
+      expect(
+        [-1, 0, 1].map((place) => setUp([[scale, place]]).sum(Type)),
+        Type.name
+      ).to.eql(values)
+    );
   });
 
   it('should go by stewardship alone for pollution, where a leader has a place on it', (): void => {
