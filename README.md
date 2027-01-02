@@ -31,6 +31,10 @@ only its own rules, and no change to the AI.
 Traits are looked up by the leader's class in the `TraitRegistry` when a rule is asked (`leaderTraits`), not taken from
 the leader, which keeps the ones registered when it was created.
 
+`lib/personalityRules` has one of each for a game whose leaders have only traits, with no lists of their own
+(Civilization III's and IV's): `personalityRules('civ4-civilizations', terms, game)`, where `terms` says what of the
+game's is for science, for war and a building, how good each advance is, and which a player learns in the end.
+
 ## Where a leader stands
 
 For how aggressive, expansionist or militaristic a leader is, ask `playerPlace(traitRegistry, player, AggressionScale)`,
